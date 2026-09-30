@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="410.4pt" height="453.6pt" viewBox="0 0 410.4 453.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-09-30T13:37:31.158233</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 453.6 
+L 410.4 453.6 
+L 410.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 154.8 116.64 
+L 154.8 140.4 
+L 74.16 140.4 
+" clip-path="url(#p15b88f2b1a)" style="fill: none; stroke: #153249; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 255.6 116.64 
+L 255.6 140.4 
+L 336.96 140.4 
+" clip-path="url(#p15b88f2b1a)" style="fill: none; stroke: #153249; stroke-width: 1.05; stroke-linecap: square"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 74.16 142.398369 
+Q 74.16 159.479354 74.16 176.56034 
+" clip-path="url(#p15b88f2b1a)" style="fill: none; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 205.2 119.35916 
+Q 205.2 141.840688 205.2 164.322215 
+" clip-path="url(#p15b88f2b1a)" style="fill: none; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 336.96 142.400391 
+Q 336.96 154.800771 336.96 167.201152 
+" clip-path="url(#p15b88f2b1a)" style="fill: none; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 205.2 275.602368 
+Q 205.2 297.001823 205.2 318.401278 
+" clip-path="url(#p15b88f2b1a)" style="fill: none; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="205.2" y="21.117656" transform="rotate(-0 205.2 21.117656)">Retained legacy schema relationships</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #647887" x="205.2" y="43.222359" transform="rotate(-0 205.2 43.222359)">Compatibility endpoints exist; these features are absent from the active UI</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 133.2 116.82 
+L 277.2 116.82 
+L 277.2 63.18 
+L 133.2 63.18 
+z
+" clip-path="url(#p15b88f2b1a)" style="fill: #ffffff; stroke: #153249; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 10.44 249.48 
+L 137.88 249.48 
+L 137.88 178.2 
+L 10.44 178.2 
+z
+" clip-path="url(#p15b88f2b1a)" style="fill: #ffffff; stroke: #153249; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 145.8 272.88 
+L 264.6 272.88 
+L 264.6 166.32 
+L 145.8 166.32 
+z
+" clip-path="url(#p15b88f2b1a)" style="fill: #ffffff; stroke: #153249; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 273.6 258.3 
+L 400.32 258.3 
+L 400.32 169.38 
+L 273.6 169.38 
+z
+" clip-path="url(#p15b88f2b1a)" style="fill: #ffffff; stroke: #153249; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 115.2 409.5 
+L 295.2 409.5 
+L 295.2 320.58 
+L 115.2 320.58 
+z
+" clip-path="url(#p15b88f2b1a)" style="fill: #ffffff; stroke: #153249; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="164.16" y="132.48" transform="rotate(-0 164.16 132.48)">1</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="60.48" y="160.56" transform="rotate(-0 60.48 160.56)">0..1</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="214.56" y="130.32" transform="rotate(-0 214.56 130.32)">1</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="214.56" y="164.16" transform="rotate(-0 214.56 164.16)">0..*</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="239.04" y="132.48" transform="rotate(-0 239.04 132.48)">1</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="347.76" y="161.28" transform="rotate(-0 347.76 161.28)">0..*</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="213.84" y="283.68" transform="rotate(-0 213.84 283.68)">1</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="213.84" y="311.76" transform="rotate(-0 213.84 311.76)">0..*</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #647887" transform="translate(51.975 428.8075)">Physical invite relationship is one-to-many; API replaces a user's prior invite.</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; fill: #647887" transform="translate(43.653125 439.6075)">Users also relate to active assessments and sessions in the companion diagram.</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 133.2 90.54 
+L 277.2 90.54 
+L 277.2 63.18 
+L 133.2 63.18 
+z
+" clip-path="url(#p15b88f2b1a)" style="fill: #eff7f7; stroke: #153249; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 10.44 205.56 
+L 137.88 205.56 
+L 137.88 178.2 
+L 10.44 178.2 
+z
+" clip-path="url(#p15b88f2b1a)" style="fill: #eff7f7; stroke: #153249; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 145.8 193.68 
+L 264.6 193.68 
+L 264.6 166.32 
+L 145.8 166.32 
+z
+" clip-path="url(#p15b88f2b1a)" style="fill: #eff7f7; stroke: #153249; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 273.6 196.74 
+L 400.32 196.74 
+L 400.32 169.38 
+L 273.6 169.38 
+z
+" clip-path="url(#p15b88f2b1a)" style="fill: #eff7f7; stroke: #153249; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 115.2 347.94 
+L 295.2 347.94 
+L 295.2 320.58 
+L 115.2 320.58 
+z
+" clip-path="url(#p15b88f2b1a)" style="fill: #eff7f7; stroke: #153249; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="205.2" y="79.327773" transform="rotate(-0 205.2 79.327773)">users</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="141.84" y="104.216379" transform="rotate(-0 141.84 104.216379)">id  PK</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="74.16" y="194.348145" transform="rotate(-0 74.16 194.348145)">profiles</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="19.08" y="219.236379" transform="rotate(-0 19.08 219.236379)">user_id  PK / FK</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="19.08" y="236.876379" transform="rotate(-0 19.08 236.876379)">four profile inputs</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="205.2" y="182.468145" transform="rotate(-0 205.2 182.468145)">entries</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="154.44" y="207.356379" transform="rotate(-0 154.44 207.356379)">id  PK</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="154.44" y="224.996379" transform="rotate(-0 154.44 224.996379)">user_id  FK</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="154.44" y="242.636379" transform="rotate(-0 154.44 242.636379)">week</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="154.44" y="260.276379" transform="rotate(-0 154.44 260.276379)">UNIQUE(user, week)</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="336.96" y="185.528145" transform="rotate(-0 336.96 185.528145)">manager_invites</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="282.24" y="210.416379" transform="rotate(-0 282.24 210.416379)">token_hash  PK</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="282.24" y="228.056379" transform="rotate(-0 282.24 228.056379)">user_id  FK</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="282.24" y="245.696379" transform="rotate(-0 282.24 245.696379)">expires_at</text>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="205.2" y="336.728145" transform="rotate(-0 205.2 336.728145)">prediction_history</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="123.84" y="361.616379" transform="rotate(-0 123.84 361.616379)">id  PK</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="123.84" y="379.256379" transform="rotate(-0 123.84 379.256379)">entry_id  FK</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8.3px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #153249" x="123.84" y="396.896379" transform="rotate(-0 123.84 396.896379)">prediction / inputs / model</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p15b88f2b1a">
+   <rect x="0" y="0" width="410.4" height="453.6"/>
+  </clipPath>
+ </defs>
+</svg>

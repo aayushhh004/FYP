@@ -1,0 +1,29 @@
+{
+  "captured_at": "2026-09-30T07:38:39.853Z",
+  "source": "Live local React UI and FastAPI prediction using existing trained artifacts",
+  "account": "Synthetic disposable documentation account in an isolated temporary SQLite database",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "displayed_score": "0.50 / 1",
+  "prediction": 0.49694748576279796,
+  "recommendations": {
+    "level": "Middle score",
+    "items": [
+      "Review this week's tasks and agree which ones matter most.",
+      "Plan breaks between demanding tasks.",
+      "Discuss deadlines or additional support with your manager if needed."
+    ]
+  },
+  "model_name": "Histogram Gradient Boosting",
+  "model_version": "20260916T150447407352Z",
+  "inputs": {
+    "gender": "Female",
+    "company_type": "Service",
+    "wfh_setup": "Yes",
+    "designation": 2,
+    "resource_allocation": 5,
+    "mental_fatigue": 6.5
+  }
+}

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="410.4pt" height="306pt" viewBox="0 0 410.4 306" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-09-30T13:27:02.030362</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 306 
+L 410.4 306 
+L 410.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 106.95024 91.41444 
+L 303.44976 91.41444 
+Q 309.29796 91.41444 309.29796 88.33914 
+L 309.29796 52.66566 
+Q 309.29796 49.59036 303.44976 49.59036 
+L 106.95024 49.59036 
+Q 101.10204 49.59036 101.10204 52.66566 
+L 101.10204 88.33914 
+Q 101.10204 91.41444 106.95024 91.41444 
+z
+" clip-path="url(#p55953fdd02)" style="fill: #edf3f1; stroke: #235b4e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 106.95024 170.34714 
+L 303.44976 170.34714 
+Q 309.29796 170.34714 309.29796 167.27184 
+L 309.29796 129.54816 
+Q 309.29796 126.47286 303.44976 126.47286 
+L 106.95024 126.47286 
+Q 101.10204 126.47286 101.10204 129.54816 
+L 101.10204 167.27184 
+Q 101.10204 170.34714 106.95024 170.34714 
+z
+" clip-path="url(#p55953fdd02)" style="fill: #edf3f1; stroke: #235b4e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 25.07544 249.27984 
+L 190.38456 249.27984 
+Q 196.23276 249.27984 196.23276 246.20454 
+L 196.23276 204.38046 
+Q 196.23276 201.30516 190.38456 201.30516 
+L 25.07544 201.30516 
+Q 19.22724 201.30516 19.22724 204.38046 
+L 19.22724 246.20454 
+Q 19.22724 249.27984 25.07544 249.27984 
+z
+" clip-path="url(#p55953fdd02)" style="fill: #e4f0e9; stroke: #235b4e; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 220.01544 249.27984 
+L 385.32456 249.27984 
+Q 391.17276 249.27984 391.17276 246.20454 
+L 391.17276 204.38046 
+Q 391.17276 201.30516 385.32456 201.30516 
+L 220.01544 201.30516 
+Q 214.16724 201.30516 214.16724 204.38046 
+L 214.16724 246.20454 
+Q 214.16724 249.27984 220.01544 249.27984 
+z
+" clip-path="url(#p55953fdd02)" style="fill: #f1f4f6; stroke: #6f7f86; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #172d35" transform="translate(160.214844 66.076521)">Raw employee dataset</text>
+    <text style="font-size: 10px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #172d35" transform="translate(157.145313 79.96031)">22,750 rows; 9 columns</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 205.2 93.0083 
+Q 205.2 108.432568 205.2 122.515195 
+" style="fill: none; stroke: #6f7f86; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 207.2 118.515195 
+L 205.2 122.515195 
+L 203.2 118.515195 
+z
+" style="fill: #6f7f86; stroke: #6f7f86; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.2px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #172d35" transform="translate(222.7446 105.756002)">Exclude 1,124 rows</text>
+    <text style="font-size: 9.2px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #172d35" transform="translate(222.7446 115.508901)">with missing Burn Rate</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #172d35" transform="translate(160.775 144.994277)">Labeled rows retained</text>
+    <text style="font-size: 10px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #172d35" transform="translate(180.478125 157.774941)">21,626 rows</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 164.445118 171.891322 
+Q 136.972002 186.338173 110.686354 200.160589 
+" style="fill: none; stroke: #6f7f86; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 115.157553 200.069057 
+L 110.686354 200.160589 
+L 113.295848 196.52871 
+z
+" style="fill: #6f7f86; stroke: #6f7f86; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 245.954882 171.891322 
+Q 273.427998 186.338173 299.713646 200.160589 
+" style="fill: none; stroke: #6f7f86; stroke-width: 1.2; stroke-linecap: round"/>
+    <path d="M 297.104152 196.52871 
+L 299.713646 200.160589 
+L 295.242447 200.069057 
+z
+" style="fill: #6f7f86; stroke: #6f7f86; stroke-width: 1.2; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #172d35" transform="translate(45.137813 220.866621)">Training partition: 17,278 rows</text>
+    <text style="font-size: 10px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #172d35" transform="translate(63.291719 234.504316)">Five-fold grouped CV</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #172d35" transform="translate(251.841875 221.112715)">Held-out test: 4,348 rows</text>
+    <text style="font-size: 10px; font-family: 'Times New Roman', 'DejaVu Serif', serif; fill: #172d35" transform="translate(249.909844 235.507441)">Selected model evaluation</text>
+   </g>
+  </g>
+  <g id="text_6">
+   <text style="font-weight: 700; font-size: 12px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: start; fill: #172d35" x="12.312" y="13.77" transform="rotate(-0 12.312 13.77)">Dataset preparation and evaluation partitions</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 9.4px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: start; fill: #172d35" x="12.312" y="29.988" transform="rotate(-0 12.312 29.988)">80/20 split by identical raw predictor groups; random seed 42.</text>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 9.1px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: start; fill: #172d35" x="12.312" y="274.482" transform="rotate(-0 12.312 274.482)">Missing input values are imputed within each training fold.</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 9.1px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: start; fill: #172d35" x="12.312" y="286.11" transform="rotate(-0 12.312 286.11)">The 80/20 ratio applies to groups, so row counts are not exactly 80/20.</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 8.5px; font-family: 'Times New Roman', 'DejaVu Serif', serif; text-anchor: start; fill: #172d35" x="12.312" y="299.268" transform="rotate(-0 12.312 299.268)">Source: saved training report; no retraining was performed for this figure.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p55953fdd02">
+   <rect x="10.26" y="45.9" width="389.88" height="205.02"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="410.4pt" height="496.8pt" viewBox="0 0 410.4 496.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-09-30T13:37:31.549971</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.1, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 496.8 
+L 410.4 496.8 
+L 410.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 205.2 110.00127 
+Q 205.2 129.601093 205.2 148.02698 
+" clip-path="url(#pa0a4216f5c)" style="fill: none; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 207 144.42698 
+L 205.2 148.02698 
+L 203.4 144.42698 
+z
+" clip-path="url(#pa0a4216f5c)" style="fill: #153249; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 102.96 235.281401 
+Q 102.96 253.802338 102.96 271.149339 
+" clip-path="url(#pa0a4216f5c)" style="fill: none; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 104.76 267.549339 
+L 102.96 271.149339 
+L 101.16 267.549339 
+z
+" clip-path="url(#pa0a4216f5c)" style="fill: #153249; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 307.44 235.281401 
+Q 307.44 253.802338 307.44 271.149339 
+" clip-path="url(#pa0a4216f5c)" style="fill: none; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 309.24 267.549339 
+L 307.44 271.149339 
+L 305.64 267.549339 
+z
+" clip-path="url(#pa0a4216f5c)" style="fill: #153249; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 102.96 357.676436 
+Q 102.96 375.479832 102.96 392.109293 
+" clip-path="url(#pa0a4216f5c)" style="fill: none; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 104.76 388.509293 
+L 102.96 392.109293 
+L 101.16 388.509293 
+z
+" clip-path="url(#pa0a4216f5c)" style="fill: #153249; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 307.44 357.676436 
+Q 307.44 375.479832 307.44 392.109293 
+" clip-path="url(#pa0a4216f5c)" style="fill: none; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+    <path d="M 309.24 388.509293 
+L 307.44 392.109293 
+L 305.64 388.509293 
+z
+" clip-path="url(#pa0a4216f5c)" style="fill: #153249; stroke: #153249; stroke-width: 1.05; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="205.2" y="21.117656" transform="rotate(-0 205.2 21.117656)">Conceptual module and class view</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #647887" x="205.2" y="43.222359" transform="rotate(-0 205.2 43.222359)">Components and dependencies; the application is not implemented as all classes</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 35.64 108.36 
+L 374.76 108.36 
+Q 380.52 108.36 380.52 102.6 
+L 380.52 58.68 
+Q 380.52 52.92 374.76 52.92 
+L 35.64 52.92 
+Q 29.88 52.92 29.88 58.68 
+L 29.88 102.6 
+Q 29.88 108.36 35.64 108.36 
+z
+" clip-path="url(#pa0a4216f5c)" style="fill: #eff7f7; stroke: #177c85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 35.64 232.56 
+L 374.76 232.56 
+Q 380.52 232.56 380.52 226.8 
+L 380.52 157.68 
+Q 380.52 151.92 374.76 151.92 
+L 35.64 151.92 
+Q 29.88 151.92 29.88 157.68 
+L 29.88 226.8 
+Q 29.88 232.56 35.64 232.56 
+z
+" clip-path="url(#pa0a4216f5c)" style="fill: #eff7f7; stroke: #177c85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 29.52 355.68 
+L 176.4 355.68 
+Q 182.16 355.68 182.16 349.92 
+L 182.16 280.8 
+Q 182.16 275.04 176.4 275.04 
+L 29.52 275.04 
+Q 23.76 275.04 23.76 280.8 
+L 23.76 349.92 
+Q 23.76 355.68 29.52 355.68 
+z
+" clip-path="url(#pa0a4216f5c)" style="fill: #eff7f7; stroke: #177c85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 234 355.68 
+L 380.88 355.68 
+Q 386.64 355.68 386.64 349.92 
+L 386.64 280.8 
+Q 386.64 275.04 380.88 275.04 
+L 234 275.04 
+Q 228.24 275.04 228.24 280.8 
+L 228.24 349.92 
+Q 228.24 355.68 234 355.68 
+z
+" clip-path="url(#pa0a4216f5c)" style="fill: #eff7f7; stroke: #177c85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 29.52 448.56 
+L 176.4 448.56 
+Q 182.16 448.56 182.16 442.8 
+L 182.16 401.04 
+Q 182.16 395.28 176.4 395.28 
+L 29.52 395.28 
+Q 23.76 395.28 23.76 401.04 
+L 23.76 442.8 
+Q 23.76 448.56 29.52 448.56 
+z
+" clip-path="url(#pa0a4216f5c)" style="fill: #ffffff; stroke: #177c85; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 228.96 447.84 
+L 385.92 447.84 
+L 385.92 396 
+L 228.96 396 
+z
+" clip-path="url(#pa0a4216f5c)" style="fill: #ffffff; stroke: #153249; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #647887" x="205.2" y="478.8475" transform="rotate(-0 205.2 478.8475)">Arrows denote dependencies or calls, not inheritance.</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(152.500781 76.495469)">«React components»</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(95.924219 90.149375)">App → Auth / Assessment / Results / History</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(146.91225 181.929)">«Python module» api.py</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(98.901 194.75025)">Routes, current_user(), create_assessment()</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(78.249 207.849)">«Pydantic classes» Login, Register, AssessmentInput</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(76.59675 299.499)">«modules»</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(78.77625 311.529)">predict.py</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(52.119 324.489)">recommendations.py</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(59.1555 337.3155)">model_pipeline.py</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(281.07675 305.979)">«modules»</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(277.7715 318.009)">database.py</text>
+    <text style="font-size: 9.6px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(281.5455 330.969)">security.py</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(67.244406 418.168813)">«saved object»</text>
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(57.262047 430.858812)">scikit-learn Pipeline</text>
+   </g>
+   <g id="line2d_1">
+    <path d="M 237.6 447.84 
+L 237.6 396 
+" clip-path="url(#pa0a4216f5c)" style="fill: none; stroke: #153249; stroke-width: 1.1; stroke-linecap: square"/>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(294.257437 418.720879)">SQLite</text>
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans'; fill: #153249" transform="translate(267.878687 430.003449)">sqlite_schema.sql</text>
+   </g>
+   <g id="text_10">
+    <g id="patch_13">
+     <path d="M 162.551672 135.422 
+L 247.848328 135.422 
+L 247.848328 123.778 
+L 162.551672 123.778 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="205.2" y="131.730078" transform="rotate(-0 205.2 131.730078)">HTTP JSON requests</text>
+   </g>
+   <g id="text_11">
+    <g id="patch_14">
+     <path d="M 92.057203 258.54232 
+L 113.862797 258.54232 
+L 113.862797 246.89768 
+L 92.057203 246.89768 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="102.96" y="254.850398" transform="rotate(-0 102.96 254.850398)">calls</text>
+   </g>
+   <g id="text_12">
+    <g id="patch_15">
+     <path d="M 296.537203 258.54232 
+L 318.342797 258.54232 
+L 318.342797 246.89768 
+L 296.537203 246.89768 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="307.44" y="254.850398" transform="rotate(-0 307.44 254.850398)">calls</text>
+   </g>
+   <g id="text_13">
+    <g id="patch_16">
+     <path d="M 69.891578 380.94232 
+L 136.028422 380.94232 
+L 136.028422 369.29768 
+L 69.891578 369.29768 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="102.96" y="377.250398" transform="rotate(-0 102.96 377.250398)">loads / predicts</text>
+   </g>
+   <g id="text_14">
+    <g id="patch_17">
+     <path d="M 271.004453 380.94232 
+L 343.875547 380.94232 
+L 343.875547 369.29768 
+L 271.004453 369.29768 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <text style="font-size: 8.2px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #153249" x="307.44" y="377.250398" transform="rotate(-0 307.44 377.250398)">SQL transactions</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa0a4216f5c">
+   <rect x="0" y="0" width="410.4" height="496.8"/>
+  </clipPath>
+ </defs>
+</svg>

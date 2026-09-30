@@ -1,0 +1,12 @@
+
+# Private records and runtime files
+data/
+backups/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+saved_models/extra_trees.pkl
+saved_models/random_forest.pkl

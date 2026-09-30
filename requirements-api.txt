@@ -1,0 +1,6 @@
+# Add these to the existing model-compatible .venv.
+fastapi==0.141.1
+uvicorn==0.53.0
+httpx==0.28.1
+# Used directly for single-row inference thread limits; already required by sklearn.
+threadpoolctl>=3.1

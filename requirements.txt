@@ -1,0 +1,7 @@
+# Complete active application/training environment (Python 3.13).
+# scikit-learn must match the saved model's recorded version.
+-r requirements-api.txt
+numpy==2.5.2
+pandas==3.0.5
+scikit-learn==1.9.0
+joblib==1.5.3

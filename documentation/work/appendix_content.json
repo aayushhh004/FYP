@@ -1,0 +1,178 @@
+[
+  {
+    "type": "h",
+    "text": "Appendix A Local Setup, Operation and Backup",
+    "level": 2
+  },
+  {
+    "type": "p",
+    "text": "These instructions describe the implemented local Windows demonstration. The browser interface, FastAPI service and saved model run on the same computer. Successful automated local runs provide execution evidence; no public hosting URL, production rollout or institutional deployment approval has been verified. The normal application uses ports 5173 and 8000; documentation tests used isolated ports and temporary databases."
+  },
+  {
+    "type": "h",
+    "text": "A.1 Environment and Installation",
+    "level": 3
+  },
+  {
+    "type": "p",
+    "text": "Install Python 3.13 and Node.js with npm. Retain the supplied model release files and saved_models/active_model.json because predictions load the trained pipeline. Use requirements.txt to install the project’s pinned Python dependencies; matching the saved model’s scikit-learn version matters. SQLite is bundled with Python. From the project root, run the following commands. Database initialization preserves existing records."
+  },
+  {
+    "type": "code",
+    "text": "python -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt\n.\\.venv\\Scripts\\python.exe -B database.py init\ncd frontend\nnpm ci"
+  },
+  {
+    "type": "h",
+    "text": "A.2 Start and Verify the Local Application",
+    "level": 3
+  },
+  {
+    "type": "p",
+    "text": "Open two terminals at the project root. In the first, start the API. In the second, enter frontend and start Vite. Open http://localhost:5173 and create a demonstration account. The API listens on 127.0.0.1:8000; its health route is http://127.0.0.1:8000/api/health. Submit an assessment, return to the form and reopen the saved result. Stop each terminal’s server with Ctrl+C when finished."
+  },
+  {
+    "type": "code",
+    "text": "# Terminal 1: project root\n.\\.venv\\Scripts\\python.exe -B api.py\n\n# Terminal 2: project root\ncd frontend\nnpm run dev"
+  },
+  {
+    "type": "p",
+    "text": "For repeatable verification, run the existing Python tests from the root and the frontend commands from frontend. Browser tests create isolated SQLite databases and synthetic accounts. If Chromium is missing, run npx playwright install chromium from frontend. A production build creates frontend/dist; that build alone does not establish a hosted deployment."
+  },
+  {
+    "type": "code",
+    "text": "# From the project root\n.\\.venv\\Scripts\\python.exe -B -m unittest test_api test_predict test_concurrency\n\n# From frontend\nnpm run build\nnpm test"
+  },
+  {
+    "type": "h",
+    "text": "A.3 Backup, Recovery and Deployment Boundary",
+    "level": 3
+  },
+  {
+    "type": "p",
+    "text": "The default database is data/workbloom.sqlite3. Choose a new backup filename each time; the backup command refuses to overwrite an existing file and uses SQLite’s backup facility to include committed write-ahead-log changes."
+  },
+  {
+    "type": "code",
+    "text": ".\\.venv\\Scripts\\python.exe -B database.py backup backups/workbloom-report-demo.sqlite3"
+  },
+  {
+    "type": "p",
+    "text": "For recovery, stop application and database-viewer processes, preserve the original backup separately, copy it to a new recovery filename, and select that working copy through WORKBLOOM_DB before restarting the API. The selected file becomes writable application storage. Removing the override before the next restart returns to the default database."
+  },
+  {
+    "type": "code",
+    "text": "# Choose a new destination name; keep the backup unchanged.\nCopy-Item -LiteralPath backups/workbloom-report-demo.sqlite3 -Destination data/workbloom-recovered.sqlite3\n$env:WORKBLOOM_DB = (Resolve-Path data/workbloom-recovered.sqlite3).Path\n.\\.venv\\Scripts\\python.exe -B api.py\n\n# After stopping the API, remove the override if required\nRemove-Item Env:WORKBLOOM_DB -ErrorAction SilentlyContinue"
+  },
+  {
+    "type": "p",
+    "text": "A future hosted deployment requires hosting-specific configuration, HTTPS, secure cookies using WORKBLOOM_SECURE_COOKIES=1, appropriate allowed origins and an account-recovery process. These are deployment tasks, not verified capabilities of the present local demonstration. The guideline’s web-database restriction must also be resolved."
+  },
+  {
+    "type": "h",
+    "text": "Appendix B User Manual",
+    "level": 2
+  },
+  {
+    "type": "h",
+    "text": "B.1 Create an Account and Sign In",
+    "level": 3
+  },
+  {
+    "type": "p",
+    "text": "Select Create an account from the sign-in screen. Enter a full name, email address, password of at least eight characters and matching confirmation. After registration, the prediction form opens. Returning users enter their email and password and select Sign in. Use Sign out to end the current session. The interface has no password-reset or email-verification workflow."
+  },
+  {
+    "type": "h",
+    "text": "B.2 Submit an Assessment",
+    "level": 3
+  },
+  {
+    "type": "p",
+    "text": "Complete every field in the form. Gender accepts Female or Male; company type accepts Product or Service; work-from-home setup accepts Yes or No. Designation uses integer codes 0–5, resource allocation accepts integers 1–10, and mental fatigue accepts 0–10 in increments of 0.1. Higher designation codes indicate higher organizational levels. The dataset does not assign job titles to those codes or specify a daily/weekly period for resource allocation; do not invent these conversions."
+  },
+  {
+    "type": "p",
+    "text": "Select Predict my burnout score. The application calculates and automatically saves the input values, prediction, recommendations and model information. If validation or a server error occurs, review the message and correct or retry the submission; the current answers remain available unless the session has expired. Each successful submission creates a separate saved assessment."
+  },
+  {
+    "type": "h",
+    "text": "B.3 Interpret, Review and Delete Results",
+    "level": 3
+  },
+  {
+    "type": "p",
+    "text": "Read the score on its 0–1 scale, where larger values indicate higher estimated burnout within the model’s dataset. The displayed score is rounded to two decimal places; suggestions use the unrounded value. This estimate is not a diagnosis or percentage probability. Lower, middle and higher suggestion bands use project-defined thresholds below 0.3, from 0.3 to below 0.6, and from 0.6 through 1.0 respectively. Scores outside 0–1 receive an out-of-range message instead."
+  },
+  {
+    "type": "p",
+    "text": "Expand View the information used to inspect the submitted fields and model version. Back to prediction form or the WorkBloom logo returns to the form with the current answers intact. Expand Previous results to reopen a saved assessment. Saved records persist after signing in again, while unfinished answers clear on logout, detected session expiry or reload."
+  },
+  {
+    "type": "p",
+    "text": "To remove an assessment, select Delete result and review the inline confirmation. Cancel leaves it unchanged. Delete permanently removes the selected record from the signed-in account. A failed deletion displays an error and retains the record for retry. Deletion cannot be reversed through the application."
+  },
+  {
+    "type": "h",
+    "text": "Appendix C Guideline and Submission Traceability",
+    "level": 2
+  },
+  {
+    "type": "p",
+    "text": "This table connects the supplied BIT guidelines to implementation and submission evidence. It distinguishes available technical evidence from administrative items requiring the candidate or institution. Completion of the report does not establish institutional acceptance, authorship verification or historical GitHub compliance."
+  },
+  {
+    "type": "table",
+    "num": "C.1",
+    "title": "Guideline requirements and evidence status",
+    "headers": [
+      "Guideline requirement",
+      "Evidence and remaining action"
+    ],
+    "rows": [
+      [
+        "Frontend, backend and database",
+        "React, FastAPI and SQLite are implemented. The current web application conflicts with the restriction permitting SQLite only for mobile applications; migration to an allowed web database or an explicit institutional exception remains unresolved."
+      ],
+      [
+        "AI/ML training and evaluation",
+        "Training code, saved model releases, training_report.json and the report’s methodology/results sections provide evidence. Predictions use a trained regression model; recommendations use separate project rules."
+      ],
+      [
+        "System design and documentation",
+        "The report presents requirements, architecture, UML/flow representations, ERD/schema, implementation, testing and references. Proposal and any separately required SRS submission must be checked against institutional records."
+      ],
+      [
+        "Unit, integration and system testing",
+        "Existing Python and browser tests and recorded execution results support technical verification. No participant study, usability survey or production load evaluation is claimed."
+      ],
+      [
+        "Deployment documentation",
+        "Appendix A documents local execution and backup. Local automated execution was observed; no public deployment or formal acceptance record is supplied."
+      ],
+      [
+        "GitHub from the beginning",
+        "No .git directory is present in the inspected workspace. Repository URL, supervisor collaborator access, meaningful weekly commits and required branch history cannot be verified here; provide genuine repository evidence without inventing historical activity."
+      ],
+      [
+        "Recommendation and certification",
+        "Obtain the official forms from the resource center, as instructed by the supplied guideline. Authorized names, signatures and approvals must be completed by the appropriate people."
+      ],
+      [
+        "Identity, declaration and submission date",
+        "Confirm the candidate’s name, LCID, supervisor details, batch and actual submission date. Sign the authenticity declaration personally; a documentation-generation date is not a submission or approval date."
+      ],
+      [
+        "Formatting and final review",
+        "Check title pages, Roman/Arabic pagination, automatic contents, figure/table lists, prescribed margins and fonts, APA references, and updated Word fields before printing or binding."
+      ],
+      [
+        "Presentation slides",
+        "Slides are a separate required submission deliverable. They are outside this request for Word documentation and are not represented as completed."
+      ]
+    ]
+  },
+  {
+    "type": "p",
+    "text": "The sample report is a structural reference. Its project claims, personal details, signatures and approval statements must not be carried into WorkBloom as facts. Retain evidence of the actual implementation and replace remaining candidate-specific placeholders before submission."
+  }
+]

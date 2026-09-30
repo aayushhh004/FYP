@@ -1,0 +1,20 @@
+{
+    "target": "Burn Rate",
+    "features": [
+        "Gender_Female",
+        "Gender_Male",
+        "Company Type_Product",
+        "Company Type_Service",
+        "WFH Setup Available_No",
+        "WFH Setup Available_Yes",
+        "Designation",
+        "Resource Allocation",
+        "Mental Fatigue Score"
+    ],
+    "number_of_features": 9,
+    "train_samples": 17300,
+    "test_samples": 4326,
+    "random_state": 42,
+    "test_size": 0.2,
+    "cross_validation_folds": 5
+}

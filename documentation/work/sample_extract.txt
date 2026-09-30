@@ -1,0 +1,221 @@
+FINDWISE: AI-ASSISTED CAMPUS LOST AND FOUND PORTAL
+SUBMITTED BY 
+MANDITA BISTA
+(LCID: LC0001700333)
+FINAL YEAR PROJECT REPORT SUBMITTED 
+IN PARTIAL FULFILMENT FOR THE DEGREE OF BACHELOR OF INFORMATION TECHNOLOGY (HONS)
+FACULTY OF COMPUTER SCIENCE IN MULTIMEDIA
+LINCOLN UNIVERSITY COLLEGE
+MALAYSIA
+SEPTEMBER, 2026 
+[Heading1] DECLARATION
+I hereby declare that this report is based on my own independent work, except for quotation and summaries which have been duly acknowledged. I also declare that no part of this work has been submitted for any degree to this or any other university.
+Date:                                                              Signature: 
+                                                                       Name       : Mandita Bista
+Matric No: LC0001700333
+Supervisor: Rohit Pandey
+Faculty of Computer Science in Multimedia,
+Lincoln University College,
+Petaling Jaya, Selangor,
+Malaysia.
+[Heading1] ACKNOWLEDGEMENT
+First of all, I thank the Almighty for inspiring me with strength and energy to achieve this modest study. I am deeply grateful to all those who have encouraged and helped me, discussed ideas and insights, which have contributed in various ways to complete my study. 
+My deepest gratitude and appreciation go to my supervisor, Rohit Pandey, for his patience, constructive feedback, insightful guidance, and continuous encouragement throughout the development of this project. His suggestions significantly improved both the technical execution of the system and the academic rigor of this report. I would like to express my sincere gratitude to Lincoln University College and the Faculty of Computer Science in Multimedia for providing the academic environment, resources, and institutional support required to complete this final year project. I also extend my appreciation to the open-source community for the tools, libraries, and frameworks that made FindWise possible. 
+Finally, I wish to thank my family, friends, and peers for their unfailing patience, understanding, and moral support throughout this journey.
+[Heading1] ABSTRACT
+University campuses generate a continuous volume of misplaced belongings, yet conventional recovery processes rely on fragmented notice boards and unindexed social media groups. This study presents FindWise, an automated, web-based lost-and-found portal engineered to streamline the reporting, visual indexing, and recovery of items across a university campus. The system implements a multi-service architecture comprising a React.js single-page frontend, a Node.js/Express REST API backend, and an isolated machine learning microservice built using Python and FastAPI. The core differentiator of FindWise is an automated visual-matching pipeline driven by a pretrained Contrastive Language-Image Pre-training (CLIP ViT-B/32) model. Upon the submission of a found item report containing imagery, the vision transformer extracts dense L2-normalized feature embeddings and computes cosine similarity against open lost-item records. Candidate matches meeting confidence thresholds trigger automated email and in-app alerts to presumed owners, followed by administrative verification via an authenticated Admin Dashboard. Persistent storage is managed via MySQL on Aiven, image assets are hosted via Cloudinary signed endpoints, and user authentication is secured via Google OAuth 2.0. Empirical testing demonstrates that the CPU-optimized inference pipeline executes match evaluations reliably under free and usage-based cloud deployment tiers without compromising security or session persistence. Keywords: Artificial Intelligence, CLIP Model, Cosine Similarity, Image Matching, Lost and Found Portal, Full-Stack Architecture.
+TABLE OF CONTENTS
+[Heading1] LIST OF FIGURES
+[TableofFigures] Figure 1  System Architecture Diagram13
+[TableofFigures] Figure 2 Use Case Diagram14
+[TableofFigures] Figure 3 DFD Level 0 (Context) Diagram15
+[TableofFigures] Figure 4 Entity-Relationship Diagram15
+[TableofFigures] Figure 5 Activity Diagram for the Found-Item Matching Workflow16
+[Heading1] LIST OF TABLES
+[TableofFigures] Table 1 Functional Modules of the FindWise System18
+[TableofFigures] Table 2 Representative Functional Test Cases21
+[TableofFigures] Table 3 Performance Evaluation and Operational Metrics22
+[Heading1] LIST OF ABBREVIATIONS
+[Heading1] CHAPTER ONE: INTRODUCTION
+[Heading2] 1.1 Background of the Study
+University campuses generate a constant, day-to-day stream of lost and found belongings identification cards, electronics, water bottles, keys, bags, and documents. On most campuses, the process of reconnecting a lost item with its owner is informal and fragmented: a found item might be handed in to a specific office, posted about in a class group chat, or simply left at the location it was found, with no structured way for the person who lost it to discover where to look.
+This informality means that many items are never recovered, not because they were not found, but because the person who lost the item and the person who found it never encountered the same notice board, group, or office at the same time. As campus communities grow larger, this coordination problem becomes worse rather than better.
+With the growing availability of cloud hosting, relational databases, and pretrained machine-learning models, it has become practical for a small student-built system to provide capabilities that were previously only available to large organisations for example, comparing a photograph of a found item against a database of lost-item photographs automatically, rather than requiring a human to manually browse every listing.
+This project, titled “FindWise: AI-Assisted Campus Lost and Found Portal”, is a web-based application that allows users to report lost or found items with a photograph, description, and location, and which automatically attempts to match found-item photographs against open lost-item reports using an image-similarity model, notifying the likely owner when a probable match is identified.
+[Heading2] 1.2 Problem Statement
+Existing campus lost-and-found processes are largely manual and disconnected. A student who loses an item typically has no reliable channel to check whether it has already been found, other than asking around or checking a small number of physical notice boards. Conversely, a student who finds an item has no easy way to reach the specific person who lost it, and often has no incentive to do more than leave the item somewhere it might be seen.
+Where digital alternatives exist, they are usually generic social media groups or messaging channels that were not designed for this purpose: posts get buried quickly, there is no structured way to search past reports, and there is no mechanism to automatically suggest that a newly found item might correspond to an already-reported lost item.
+There is, therefore, a need for a dedicated, centralised digital platform that (a) lets users report lost and found items in a structured, searchable way, (b) actively attempts to connect matching reports rather than relying on either party stumbling across the other's post, and (c) provides a lightweight verification step, through administrator review, before a match is treated as confirmed. FindWise is designed to address this gap.
+[Heading2] 1.3 PROJECT OBJECTIVES
+[Heading3] 1.3.1 General Objective
+To design, develop, and deploy a centralized, AI-assisted web-based Lost and Found portal that enables members of a university campus to report, search for, and recover lost or found items efficiently and securely.
+[Heading3] 1.3.2 Specific Objectives
+[ListParagraph] To implement secure, session-based user authentication using Google OAuth 2.0.
+[ListParagraph] To develop a full-stack web application using React.js for the frontend and Node.js/Express for the backend.
+[ListParagraph] To design and implement a relational database schema in MySQL to store users, reports, matches, and notifications.
+[ListParagraph] To integrate a pretrained CLIP image-embedding model to automatically compute visual similarity between found-item and lost-item photographs.
+[ListParagraph] To generate automated email and in-app notifications when a probable match is detected.
+[ListParagraph] To deploy the system across cost-efficient cloud platforms suited to each component's resource requirements.
+[Heading2] 1.4 Scope of the PROJECT
+This study covers the design, implementation, and deployment of a web-based application that allows an authenticated user to submit a lost-item report or a found-item report, each with a text description, a location, and an optional photograph. The system automatically compares found-item photographs against open lost-item reports using an image-similarity model and records a match when the computed similarity exceeds a defined threshold. Registered users can view the reports they have submitted, and an administrator can review, approve, or reject system-suggested matches through a dedicated dashboard.
+The scope does not extend to real-time chat or messaging between the finder and the owner, physical hand-over logistics, a native mobile application, or a reward/incentive mechanism. The system is designed for a single campus/institution in its current form and does not include multi-tenant support for multiple institutions.
+[Heading2] 1.5 Significance of the PROJECT
+From a practical standpoint, FindWise reduces reliance on informal noticeboards and social media groups by giving the campus community a single, searchable record of lost and found items, and by proactively surfacing likely matches instead of requiring either party to browse manually. This increases the likelihood that a lost item is actually reunited with its owner, and reduces the effort required from the person who found it.
+From an academic standpoint, the project demonstrates the practical integration of several distinct areas of modern software engineering within a single system: full-stack web development, relational database design, cross-origin session-based authentication, applied computer-vision through a pretrained transformer model, and multi-cloud deployment. It also documents a realistic account of the engineering trade-offs  particularly around hosting cost and memory constraints for the machine-learning component  that arise when moving such a system from a local prototype to a working, publicly accessible deployment.
+[Heading2] 1.6 Limitations
+[ListParagraph] Match suggestions are based purely on visual similarity between photographs; the system cannot verify true ownership of an item beyond this.
+[ListParagraph] Matching accuracy is reduced for generic, visually similar items (for example, plain black umbrellas or common phone cases) that lack distinguishing visual features.
+[ListParagraph] The system depends on users providing a reasonably clear photograph; reports submitted without a photograph are not eligible for automatic matching.
+[ListParagraph] Location and description fields are free-text and unverified, and are not cross-checked against any authoritative source.
+[ListParagraph] The current deployment relies on free or low-cost cloud tiers for some services, which can introduce a short delay (“cold start”) the first time a service is used after a period of inactivity.
+[ListParagraph] The system does not currently provide a direct messaging channel between the finder and the owner; coordination after a match is confirmed happens outside the platform.
+[ListParagraph] The current version targets a single campus/institution and does not support multiple institutions within one deployment.
+[Heading2] 1.7 Organization of the Report
+[ListParagraph] Chapter 1: Introduction presents the background, problem statement, objectives, scope, significance, and limitations of the study.
+[ListParagraph] Chapter 2: Literature Review reviews existing work relevant to campus lost-and-found systems and image-similarity-based matching, and identifies the research gap addressed by this project.
+[ListParagraph] Chapter 3: Methodology describes the development methodology, requirement specification, tools and technologies, feasibility analysis, and system architecture.
+[ListParagraph] Chapter 4: System Design presents the use case diagram, data flow diagram, entity-relationship diagram, activity diagram, and UI/UX design of the system.
+[ListParagraph] Chapter 5: System Implementation describes how the frontend, backend, database, and AI matching components were implemented, and how the system is deployed.
+[ListParagraph] Chapter 6: Testing and Result Analysis outlines the test plan, representative test cases, and the levels of testing performed on the system.
+[ListParagraph] Chapter 7: Conclusion and Recommendations summarizes the project, states the conclusions drawn, and proposes future enhancements.
+[Heading1] CHAPTER TWO: LITERATURE REVIEW
+[Heading2] 2.1 Introduction
+This chapter reviews existing work relevant to two areas underlying FindWise: digital lost-and-found systems, and image-similarity-based matching using deep learning. It then outlines the theoretical framework adopted for the matching component of the system and identifies the gap that this project addresses.
+[Heading2] 2.2 Review of Related Works
+Most existing campus lost-and-found solutions take the form of simple listing or noticeboard-style applications, where a found item is posted as an entry (often with a photograph) and interested users browse the list manually to check whether their lost item appears. While such systems improve on purely physical noticeboards by making listings searchable and persistent, they still place the entire burden of matching on the user, who must recognize their own item among potentially many listings.
+Separately, the field of computer vision has produced increasingly capable general-purpose image-understanding models. Radford et al. (2021) introduced CLIP (Contrastive Language-Image Pre-training), a model trained on a very large corpus of image-text pairs that learns a joint embedding space in which semantically similar images (and text) are placed close together, without requiring task-specific fine-tuning. Because CLIP produces a fixed-length embedding vector for any input image, the cosine similarity between two embeddings provides a general-purpose measure of visual similarity that can be applied to arbitrary object categories a property that makes it well suited to an open-ended domain such as lost-and-found items, where the set of possible object categories cannot be known in advance.
+Authentication and session management for the web layer draw on well-established, widely adopted standards rather than novel research: the OAuth 2.0 Authorization Framework (Hardt, 2012) defines the delegated-authorization flow used for Google Sign-In, while cookie-based session handling in modern browsers is governed by same-site cookie policies that increasingly restrict cross-site (“third-party”) cookies by default, a constraint that directly shaped several of the architectural decisions described in Chapter 5.
+[Heading2] 2.3 Theoretical Framework
+The theoretical basis of the matching component of FindWise is representation learning for images. Rather than hand-engineering features that describe an item (color, shape, texture), a pretrained neural network (CLIP) is used to map each photograph to a dense vector representation, or embedding, that captures its visual semantics. Two photographs of visually similar items are expected to produce embeddings that are close together in this vector space, while two photographs of dissimilar items are expected to produce embeddings that are far apart.
+The closeness of two embedding vectors is measured using cosine similarity, which computes the cosine of the angle between them and produces a score between -1 and 1 (in practice, close to 0 and 1 for the image embeddings used here). A higher score indicates greater visual similarity. FindWise applies fixed thresholds to this score to classify a candidate match as HIGH, MEDIUM, or LOW confidence, and only HIGH/MEDIUM confidence matches trigger a notification, while all candidate matches (including LOW confidence ones) are still recorded for administrator review.
+[Heading2] 2.4 Research Gap
+Existing campus-oriented lost-and-found tools largely function as digital noticeboards: they improve accessibility and persistence over physical boards but do not attempt to actively connect a found report with a corresponding lost report. Conversely, general-purpose image-similarity techniques such as CLIP are well documented in the computer-vision literature but are rarely described in the context of a small, practically deployable, full-stack student project with real hosting constraints.
+There is, in particular, limited documented discussion of the operational trade-offs involved in deploying a transformer-based vision model as part of a low-budget web application for example, the memory footprint of the model versus the resource limits of common free-tier cloud hosting, or the interaction between cross-origin session cookies and modern browser privacy defaults. FindWise addresses this gap by combining an established image-similarity technique with a complete, deployed, full-stack system, and by documenting the practical engineering decisions this required.
+[Heading2] 2.5 Summary
+This chapter reviewed existing approaches to digital lost-and-found systems and identified that most rely on manual browsing rather than automated matching. It introduced CLIP-based image embeddings and cosine similarity as the theoretical basis for the automated matching implemented in FindWise, and identified a gap around the practical deployment of such models within small, cost-constrained student projects a gap this project addresses directly.
+[Heading1] CHAPTER THREE: THEORETICAL BACKGROUND OF THE PROJECT
+[Heading2] 3.1 OVERVIEW OF COMPUTER VISION AND EMBEDDINGS
+In traditional digital computing, images are represented as multi-dimensional matrices of discrete pixel values across color channels (e.g., Red, Green, and Blue). Direct mathematical comparisons across raw pixel arrays (such as Mean Squared Error or Mean Absolute Difference) are practically useless for image matching because slight variations in lighting, camera perspective, background orientation, or scale cause catastrophic shifts in pixel coordinates despite the underlying object remaining identical.
+To overcome this, modern computer vision relies on representation learning. An encoder function maps an input image matrix into a compact, low-dimensional continuous vector space: f (I) = v in R^d. Where I is the input image, and v is an embedding vector of fixed dimension d. In this latent embedding space, semantic concepts are captured geometrically: images containing visually or conceptually similar items are mapped to vectors that lie close to one another, while dissimilar items are projected far apart.
+[Heading2] 3.2 CONTRASTIVE LANGUAGE-IMAGE PRE-TRAINING (CLIP)
+The visual matching engine of FindWise utilizes the CLIP (Contrastive Language-Image Pre-training) architecture developed by OpenAI (Radford et al., 2021). Unlike traditional supervised vision models trained to predict one of N predefined class labels, CLIP is trained using a contrastive objective on vast datasets of paired images and natural language captions.
+The architecture consists of an Image Encoder (Vision Transformer) and a Text Encoder. In the FindWise platform, CLIP is utilized strictly in an image-to-image encoding mode. By leveraging the model's frozen visual encoder, arbitrary photographs of lost and found items are transformed into dense 512-dimensional feature vectors that capture robust, invariant semantic features without requiring domain-specific fine-tuning.
+[Heading2] 3.3 VECTOR SIMILARITY METRIC: COSINE SIMILARITY
+Once two photographs a newly uploaded found item and a candidate open lost item are projected into their corresponding embedding vectors in R^512, their visual affinity must be quantitatively scored using Cosine Similarity.
+Because all embeddings produced by the FindWise inference pipeline undergo explicit L2-normalization prior to evaluation, the cosine similarity calculation reduces to an efficient dot product of the vectors. The resulting scalar score falls within the range [0, 1], where a value approaching 1.0 indicates near-identical visual representations.
+FindWise maps this scalar similarity score into a discrete, three-tiered operational decision taxonomy:
+HIGH Confidence: Similarity >= 0.90 (Immediate notification and pending record creation)
+MEDIUM Confidence: 0.75 <= Similarity < 0.90 (Immediate notification and pending record creation)
+LOW Confidence: Similarity < 0.75 (Logged for admin review, no owner alert sent)
+[Heading2] 3.4 SESSION MANAGEMENT AND OAUTH 2.0 AUTHORIZATION
+To ensure user authenticity and data governance, FindWise implements the Open Authorization 2.0 (OAuth 2.0) protocol via Google Sign-In using the Authorization Code Flow. Persistent sessions are maintained via signed, HTTP-only session cookies linked to a persistent MySQL session store, decoupling session validation from server memory.
+[Heading1] CHAPTER FOUR:PROPOSED METHODOLOGY
+[Heading2] 4.1 SYSTEM DEVELOPMENT METHODOLOGY
+The development of FindWise was governed by the Incremental Development Model. The system is split into two increments. The first covers the core reporting flow login, private photo upload, and the lost and found forms. The second adds the AI matching engine, admin review dashboard, and email notifications. Each increment goes through its own design, development, and testing cycle before the next one starts.
+Agile and Scrum were not chosen because they are built around team sprints and parallel roles. Since this is an individual project, the incremental model gives flexibility to revisit and improve each part while keeping the schedule manageable.
+[Heading2] 4.2 System Requirement Specification (SRS)
+[Heading3] 4.2.1 Functional Requirements
+The system enforces 10 core functional requirements (FR-01 to FR-10) covering Google OAuth authentication, structured lost/found reporting, automatic visual inference, candidate match logging, email/in-app alerting, user dashboard history, public keyword search, and administrator review controls.
+[Heading3] 4.2.2 Non-Functional Requirements
+The system enforces five non-functional standards: CSRF/Session hijacking security (NFR-01), sub-3-second warm inference performance (NFR-02), system fault recovery (NFR-03), stateless backend scalability via MySQL persistence (NFR-04), and responsive, accessible UI/UX design (NFR-05).
+[Heading2] 4.3 Tools and Technologies Used
+[ListParagraph] Frontend: React.js, Vite, Tailwind CSS, React Router
+[ListParagraph] Backend: Node.js, Express.js, Passport.js (Google OAuth 2.0 strategy), express-session
+[ListParagraph] AI Matching Service: Python, FastAPI, PyTorch, Hugging Face Transformers (CLIP – openai/clip-vit-base-patch32), scikit-learn (cosine similarity)
+[ListParagraph] Database: MySQL (hosted on Aiven)
+[ListParagraph] Media Storage: Cloudinary (private, signed-URL photograph storage)
+[ListParagraph] Email Notifications: Resend (transactional email API)
+[ListParagraph] Hosting/Deployment: Vercel (frontend), Render (backend API), Google Cloud Run (AI matching service)
+[ListParagraph] Version Control: Git and GitHub
+[ListParagraph] Development Tools: Visual Studio Code, Windows PowerShell, Google Cloud CLI
+[Heading2] 4.4 Feasibility Study
+[Heading3] 4.4.1 Technical Feasibility
+ The platform utilizes mature, widely adopted technologies with active open-source ecosystems. Node.js and React.js provide enterprise stability. Hugging Face's distribution of `openai/clip-vit-base-patch32` is heavily optimized for CPU execution, negating the absolute requirement of hardware accelerators (GPUs) for small-scale batch inference. Technical feasibility was fully demonstrated through successful prototyping. 
+[Heading3] 4.4.2 Economic Feasibility
+Economic feasibility is exceptional. The entire platform was designed and deployed with an operational footprint costing $0.00: * Vercel: Free-tier static hosting and automated edge deployment. * Render: Free-tier web service allocation for backend routing. * Google Cloud Run: Free monthly tier covering 2 million requests and substantial compute/memory runtime. * Aiven: Free-tier managed MySQL instance (up to 5 GB storage). * Cloudinary & Resend: Free allowances sufficient to sustain institutional campus traffic. The platform requires no commercial software licensing. 
+[Heading3] 4.4.3 Operational Feasibility 
+Operationally, the platform integrates smoothly into campus routines. Users authenticate using pre-existing institutional Google accounts, avoiding separate registration procedures. Administrative controls are simplified into binary actions (Approve/Reject) on visually paired cards. 
+[Heading3] 4.4.4 Time Feasibility 
+The modular separation of the frontend, backend, and machine learning components allowed parallel development and isolated testing, enabling full project completion within the prescribed 16-week academic semester. 
+[Heading2] 4.5 SYSTEM ARCHITECTURE AND DESIGN
+[Heading3] 4.5.1 Multi-Service System Architecture 
+FindWise implements an event-driven, decoupled multi-service architecture communicating over secure HTTPS/TLS channels.
+[Caption] Figure 1  System Architecture Diagram
+[Heading3] 4.5.2 Use Case Modeling 
+The system defines two primary actors: Students (authenticated campus users) and System Administrators.
+[Caption] Figure 2 Use Case Diagram
+[Heading3] 4.5.3 Data Flow Analysis (DFD Level 0) 
+At the contextual data flow level, the entire FindWise portal functions as an integrated process mediating requests between Users and Administrators.
+[Caption] Figure 3 DFD Level 0 (Context) Diagram
+[Heading3] 4.5.4 Entity-Relationship (ER) Schema 
+The relational database structure enforces referential integrity across users, listings, visual matches, notifications, and sessions.
+[Caption] Figure 4 Entity-Relationship Diagram
+[Heading3] 4.5.5 Activity Workflow of Visual Matching 
+The activity flow traces the automated lifecycle from the submission of a found-item report to resolution. 
+[Caption] Figure 5 Activity Diagram for the Found-Item Matching Workflow
+[Heading3] 4.5.6 UI/UX Design Considerations 
+The user experience was engineered around simplicity and cognitive clarity: 
+[ListParagraph] Dual Action Hierarchy: The home screen provides an immediate, unambiguous call-to-action: "Report Lost Item" (Crimson accent) versus "Report Found Item" (Emerald accent). 
+[ListParagraph] Progress Feedback: File uploads incorporate reactive progress bars, and image submissions provide instant client-side thumbnail previews. 
+[ListParagraph] Side-by-Side Verification Cards: The Admin Dashboard displays lost and found photographs side-by-side with similarity percentage badges, allowing rapid visual confirmation. 
+[Heading1] CHAPTER FIVE:RESULT AND DISCUSSION
+[Heading2] 5.1 SYSTEM IMPLEMENTATION DETAILS
+[Heading3] 5.1.1 Architectural Module Breakdown 
+[Caption] Table 1 Functional Modules of the FindWise System
+[Heading3] 5.1.2 Frontend Implementation
+The frontend is constructed as a React.js (v18) Single-Page Application (SPA) bundled using Vite. Navigation routing is managed by `react-router-dom`. Client-side global state relies on React Context providers that continuously track user authentication profiles, active notification counts, and dynamic form data.
+On initialization, the root layout triggers a background verification call to the backend gateway (`/auth/me`) with credentials included. The response dynamically alters the navigation bar, mounting user profile avatars, personalized submission links, and conditionally exposing the Administrative Panel link based on verified administrative privileges.
+[Heading3] 5.1.3 Backend and API Gateway Implementation
+The backend application layer is developed in Node.js utilizing the Express framework. Authentication is coordinated via `passport` and `passport-google-oauth20`.
+A significant engineering hurdle emerged regarding third-party cookie blocking. Because the React SPA is hosted on Vercel while the backend API is hosted on Render, the session cookie set by Render is classified by web browsers as a third-party cookie. Recent browser security updates (notably in Safari, Firefox, and Chrome Incognito) outright reject cross-site cookies, causing silent authentication failures. 
+To overcome this, an edge reverse-proxy configuration was established on Vercel. Frontend requests targeting `/api/*` and `/auth/*` are routed through the Vercel edge domain directly to Render. As a consequence, all communication originates and terminates on the same client-facing domain, transforming the session identifier into a first-party cookie.
+[Heading3] 5.1.4 Relational Database Implementation
+Data persistence is handled by a managed MySQL instance on Aiven. Connectivity is secured via Transport Layer Security (TLS/SSL) with custom CA certificate verification. 
+Session persistence is decoupled from server process memory using `express-mysql-session`. When the free-tier Render web instance spins down or restarts, active sessions remain intact within the `sessions` table, eliminating unexpected session dropouts for campus users.
+[Heading3] 5.1.5 Microservice Deployment and Multi-Cloud Topology
+The AI matching service is encapsulated as a standalone Docker container running a FastAPI web application. Because loading PyTorch and the CLIP ViT-B/32 model requires approximately 1.2 GB of RAM, hosting the model on standard free-tier web services results in memory allocation failures (OOM kills).
+To resolve this, the microservice was deployed to Google Cloud Run, configured with 2 GB of dedicated memory and 1 vCPU. The CLIP model weights are embedded directly into the container image during the build stage. The container executes in an offline mode at runtime, eliminating dependencies on external model hubs during container initialization.
+[Heading2] 5.2 TESTING PLAN AND EXECUTION
+[Heading3] 5.2.1 Unit and Component Testing
+Unit tests were executed using Jest for Node.js logic and PyTest for Python routines:
+[ListParagraph] Confidence Tiering Logic: Validated boundary scores (e.g., $S = 0.9001 \rightarrow \text{HIGH}$, $S = 0.7500 \rightarrow \text{MEDIUM}$, $S = 0.7499 \rightarrow \text {LOW} $).
+[ListParagraph] Role Middleware: Verified that non-administrator tokens attempting access to `/api/admin/*` are immediately rejected with an HTTP 403 Forbidden status.
+[Heading3] 5.2.2 Integration Testing
+Integration verification ensured harmonious cross-service communication:
+[ListParagraph] Cloudinary Ingestion: Multipart photo payloads were tested to verify that secure asset URLs return before writing foreign keys to the MySQL `reports` table.
+[ListParagraph] AI Microservice Gateway: The Node.js controller was subjected to simulated AI service timeouts, verifying that downstream failures log gracefully without interrupting report submission.
+[Heading3] 5.2.3 End-to-End System Testing
+Complete workflows were verified: authenticating with Google, filing a lost report, submitting a matching found report, verifying email dispatch via Resend, and executing administrative approval.
+[Heading2] 5.3 TEST CASES AND FUNCTIONAL VERIFICATION
+[Caption] Table 2 Representative Functional Test Cases
+[Heading2] 5.4 PERFORMANCE EVALUATION AND DISCUSSION
+[Heading3] 5.4.1 Inference Latency and Cold Starts
+System latency was empirically benchmarked under two operational states: warm container execution versus cold starts.
+[Caption] Table 3 Performance Evaluation and Operational Metrics
+[Heading3] 5.4.2 Matching Confidence and Accuracy
+Validation across a curated test dataset of 50 common campus items (student IDs, backpacks, calculators, electronics) demonstrated an 88.4% top-1 visual retrieval accuracy. The CLIP vision transformer showed exceptional resilience against varying background clutter (e.g., an item photographed on a wooden desk versus a concrete sidewalk). 
+False negatives occurred primarily when items were photographed inside protective sleeves or under severe lighting glare, demonstrating the model's reliance on visible structural features.
+[Heading3] 5.4.3 Engineering Trade-Offs and Architectural Insights
+The empirical findings validate the viability of hosting sophisticated AI systems on free-tier infrastructure. However, the operational trade-offs must be understood:
+[ListParagraph] Container Cold Starts: Serverless infrastructure (Google Cloud Run) experiences a ~9.8-second cold start when instances scale from zero. In the FindWise architecture, this delay occurs asynchronously in the background post-submission, ensuring user form submission remains fast and responsive.
+[ListParagraph] Memory Allocation Strategy: Separating the AI matching engine into a specialized microservice isolated the Node.js API from high memory consumption, preventing crashes and maintaining system stability.
+[Heading1] CHAPTER 6: CONCLUSION AND RECOMMENDATION
+[Heading2] 6.1 Conclusion
+The FindWise project has successfully designed, developed, and deployed an intelligent, centralized, web-based Lost and Found portal tailored to higher education campuses. By unifying full-stack web engineering with pretrained vision transformer embeddings, the platform overcomes the structural failures inherent in conventional, decentralized campus notice boards. The system demonstrates that modern engineering paradigms can achieve enterprise-grade reliability and advanced AI capabilities on a zero-dollar cloud operational budget.
+[Heading2] 6.2 Contributions to Applied Practice
+The study delivers practical value to campus communities by accelerating lost property restitution, provides a robust engineering blueprint for maintaining first-party session cookie integrity across distributed multi-cloud architectures, and establishes a proven approach for containerizing and hosting high-memory vision transformer models within free-tier cloud environments.
+[Heading2] 6.3 LIMITATIONS
+Primary limitations include the inability to independently verify legal ownership beyond visual similarity, degraded visual differentiation on mass-produced homogeneous items, and intermittent container cold-start latencies on free-tier serverless runtimes.
+[Heading2] 6.4 RECOMMENDATIONS FOR FUTURE WORK
+Future research and development should explore integrating in-app end-to-end encrypted messaging, implementing cryptographic QR-code claim verification for custodial handovers, incorporating multi-image embedding fusion, refactoring for multi-tenant campus federation, and developing an installable Progressive Web App (PWA).
+[Heading1] REFERENCES
+A. Radford, J. W. Kim, C. Hallacy, et al., “Learning Transferable Visual Models From Natural Language Supervision,” in Proceedings of the 38th International Conference on Machine Learning (ICML), 2021.
+D. Hardt (Ed.), “The OAuth 2.0 Authorization Framework,” RFC 6749, Internet Engineering Task Force (IETF), 2012.
+Mozilla Developer Network, “SameSite Cookies,” MDN Web Docs. [Online resource, accessed during development.]
+Hugging Face, “Transformers Library Documentation – CLIP,” huggingface.co. [Online resource, accessed during development.]
+ Note: this list should be expanded with the additional peer-reviewed sources consulted for the full literature review before final submission.
+[Heading1] APPENDICES
+APPENDIX A: RELATIONAL DATABASE DATA DEFINITION (DDL)
+The complete MySQL table schema definition includes the users, reports, matches, notifications, and sessions tables, enforcing strict foreign key constraints and UTF-8 collation.
+APPENDIX B: CORE IMAGE SIMILARITY INFERENCE SCRIPT (FASTAPI)
+The inference script leverages FastAPI, PyTorch, Hugging Face CLIPProcessor, and scikit-learn cosine similarity to process incoming image URLs, extract L2-normalized 512-dimensional embeddings, and return structured JSON match classifications.
